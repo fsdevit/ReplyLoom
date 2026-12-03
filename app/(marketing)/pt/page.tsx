@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
 
 export const metadata: Metadata = {
   title: "Respostas para avaliações de clientes com a sua voz",
@@ -16,10 +16,10 @@ export const metadata: Metadata = {
   },
   openGraph: {
     locale: "pt_BR",
-    title: "ReplyLoom: respostas para avaliações de clientes",
+    title: "ReplyMosaic: respostas para avaliações de clientes",
     description: "Prepare respostas cuidadosas no idioma de quem escreveu. Você revisa cada resposta antes de usar.",
     url: `${siteUrl}/pt`,
-    siteName: "ReplyLoom",
+    siteName: "ReplyMosaic",
     type: "website",
   },
 };
@@ -28,7 +28,7 @@ export default function PortugueseLandingPage() {
   return (
     <main lang="pt-BR" className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <section className="rounded-2xl border border-border bg-surface p-7 sm:p-12">
-        <p className="text-sm font-bold uppercase tracking-[0.14em] text-primary-dark dark:text-amber-300">ReplyLoom · versão em português</p>
+        <p className="text-sm font-bold uppercase tracking-[0.14em] text-primary-dark dark:text-amber-300">ReplyMosaic · versão em português</p>
         <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Respostas para todas as avaliações. Com a sua voz.</h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">
           Cole uma avaliação e receba um rascunho de resposta no idioma de quem escreveu. Você pode editar e aprovar cada resposta; nada é publicado automaticamente.
@@ -51,7 +51,7 @@ export default function PortugueseLandingPage() {
         ))}
       </section>
       <p className="mt-10 max-w-3xl text-sm leading-7 text-muted">
-        Esta página apresenta a versão em português do ReplyLoom. A interface e os demais materiais ainda estão em inglês. A integração oficial com o Google Business Profile depende de aprovação e não está disponível enquanto essa aprovação estiver pendente.
+        Esta página apresenta a versão em português do ReplyMosaic. A interface e os demais materiais ainda estão em inglês. A integração oficial com o Google Business Profile depende de aprovação e não está disponível enquanto essa aprovação estiver pendente.
       </p>
     </main>
   );

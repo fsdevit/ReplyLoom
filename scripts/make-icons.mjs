@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const sourcePath = path.join(root, "public", "icons", "replyloom.svg");
+const sourcePath = path.join(root, "public", "icons", "replymosaic.svg");
 const outputPath = path.join(root, "public", "icons");
 const background = "#1F2937";
 const svg = await readFile(sourcePath);

@@ -46,7 +46,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-10 border-t border-border pt-6 text-sm text-muted">
-          © {new Date().getFullYear()} ReplyLoom. All rights reserved.
+          © {new Date().getFullYear()} ReplyMosaic. All rights reserved.
         </div>
       </div>
     </footer>

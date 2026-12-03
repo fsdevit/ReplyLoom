@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
   if (!isGoogleBusinessEnabled()) return NextResponse.json({ error: "Google Business Profile is not connected yet." }, { status: 404 });
   const siteUrl = getServerEnv().NEXT_PUBLIC_SITE_URL.replace(/\/$/u, "");
   const response = NextResponse.redirect(`${siteUrl}/locations?google=error`);
-  const cookieNames = ["replyloom_google_oauth_state", "replyloom_google_business", "replyloom_google_location"];
+  const cookieNames = ["replymosaic_google_oauth_state", "replymosaic_google_business", "replymosaic_google_location"];
   for (const name of cookieNames) response.cookies.set(name, "", { httpOnly: true, sameSite: "lax", path: "/api/google/callback", maxAge: 0 });
   try {
     const limit = await checkRateLimit(rateLimitKey("google-oauth-callback", requestIp(request)), { limit: 10, window: "1 h" });
@@ -30,9 +30,9 @@ export async function GET(request: NextRequest) {
     });
     if (!parsedQuery.success || parsedQuery.data.error) return response;
     const { state, code } = parsedQuery.data;
-    const decodedState = request.cookies.get("replyloom_google_oauth_state")?.value ?? "";
-    const decodedBusinessId = request.cookies.get("replyloom_google_business")?.value ?? "";
-    const decodedLocationId = request.cookies.get("replyloom_google_location")?.value ?? "";
+    const decodedState = request.cookies.get("replymosaic_google_oauth_state")?.value ?? "";
+    const decodedBusinessId = request.cookies.get("replymosaic_google_business")?.value ?? "";
+    const decodedLocationId = request.cookies.get("replymosaic_google_location")?.value ?? "";
     if (!state || state !== decodedState || !code || !z.string().uuid().safeParse(decodedBusinessId).success || !z.string().uuid().safeParse(decodedLocationId).success) {
       return response;
     }

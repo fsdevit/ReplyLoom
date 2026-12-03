@@ -17,7 +17,7 @@ async function logIn(page: Page, email: string, password: string) {
 test("signup submits a registration and shows the verification handoff", async ({ page }) => {
   test.skip(!signupEmail || !signupPassword, "Set E2E_SIGNUP_EMAIL and E2E_SIGNUP_PASSWORD for a dedicated signup inbox.");
   await page.goto("/signup");
-  await page.getByLabel("Your name").fill("ReplyLoom Test Owner");
+  await page.getByLabel("Your name").fill("ReplyMosaic Test Owner");
   await page.getByLabel("Email address").fill(signupEmail!);
   await page.getByLabel("Password", { exact: true }).fill(signupPassword!);
   await page.getByRole("button", { name: "Create account" }).click();
@@ -77,7 +77,7 @@ test("fresh account completes onboarding, imports paste and CSV reviews, edits a
 
   await page.getByRole("button", { name: "CSV upload" }).click();
   await page.locator("#review-csv").setInputFiles({
-    name: "replyloom-e2e.csv",
+    name: "replymosaic-e2e.csv",
     mimeType: "text/csv",
     buffer: Buffer.from(`Author,Rating,Review,Review date\nE2E CSV ${suffix},3,"The room was clean but service was slow.",2026-12-01\n`),
   });
@@ -132,7 +132,7 @@ test("account deletion requires confirmation and removes a dedicated test accoun
   await page.goto("/settings");
   await page.getByRole("button", { name: "Delete account", exact: true }).click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("heading", { name: "Delete your ReplyLoom account?" })).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: "Delete your ReplyMosaic account?" })).toBeVisible();
   await expect(dialog.getByRole("button", { name: "Delete my account" })).toBeDisabled();
   await dialog.getByLabel("Type DELETE to confirm").fill("DELETE");
   await dialog.getByRole("button", { name: "Delete my account" }).click();

@@ -1,19 +1,19 @@
 export const faqItems = [
   {
-    question: "Does ReplyLoom post replies by itself?",
-    answer: "No. ReplyLoom drafts a response for you to review and edit. You decide whether to copy it or, once the official Google connection is approved and enabled, publish it.",
+    question: "Does ReplyMosaic post replies by itself?",
+    answer: "No. ReplyMosaic drafts a response for you to review and edit. You decide whether to copy it or, once the official Google connection is approved and enabled, publish it.",
   },
   {
     question: "Which languages can it reply in?",
     answer: "The demo asks the AI provider to reply in the language used in the review. Results depend on the provider and the language. Always check the wording before using a reply.",
   },
   {
-    question: "Is ReplyLoom allowed by Google?",
+    question: "Is ReplyMosaic allowed by Google?",
     answer: "The MVP uses reviews you paste or import yourself. Google Business Profile access is not available until Google approves the required API access. We do not scrape Google pages.",
   },
   {
     question: "What happens when a customer is angry?",
-    answer: "ReplyLoom can flag urgent negative reviews and suggest a calm response. It does not resolve a complaint or contact the reviewer for you. Your team decides what to do next.",
+    answer: "ReplyMosaic can flag urgent negative reviews and suggest a calm response. It does not resolve a complaint or contact the reviewer for you. Your team decides what to do next.",
   },
   {
     question: "Can a reply promise a refund or give medical advice?",

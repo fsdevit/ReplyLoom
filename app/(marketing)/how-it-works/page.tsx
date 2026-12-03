@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: "See how ReplyLoom helps a local business import reviews, prepare replies, and approve each response before use.",
+  description: "See how ReplyMosaic helps a local business import reviews, prepare replies, and approve each response before use.",
   alternates: { canonical: `${siteUrl}/how-it-works` },
 };
 
@@ -33,7 +33,7 @@ export default function HowItWorksPage() {
       <header className="max-w-3xl">
         <p className="text-sm font-bold uppercase tracking-[0.14em] text-primary-dark dark:text-amber-300">How it works</p>
         <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">From review to approved reply in three steps</h1>
-        <p className="mt-5 text-lg leading-8 text-muted">ReplyLoom helps your team keep review responses organized without taking the final decision away from you.</p>
+        <p className="mt-5 text-lg leading-8 text-muted">ReplyMosaic helps your team keep review responses organized without taking the final decision away from you.</p>
       </header>
 
       <ol className="mt-10 grid gap-4 lg:grid-cols-3">

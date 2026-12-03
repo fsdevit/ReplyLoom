@@ -7,10 +7,10 @@ import { PricingPlans } from "@/components/marketing/pricing-plans";
 import { Badge, Card } from "@/components/ui";
 import { faqJsonLd } from "@/lib/faq";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
 
 export const metadata: Metadata = {
-  title: "ReplyLoom: AI Replies for Google Reviews",
+  title: { absolute: "ReplyMosaic: AI Replies for Google Reviews" },
   description:
     "Answer every Google review in your own tone and language in seconds. Flag angry customers, see trends, and build a better local reputation.",
   alternates: {
@@ -22,17 +22,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "ReplyLoom: AI Replies for Google Reviews",
+    title: "ReplyMosaic: AI Replies for Google Reviews",
     description:
       "Answer every Google review in your own tone and language in seconds. Flag angry customers, see trends, and build a better local reputation.",
     url: siteUrl,
-    siteName: "ReplyLoom",
+    siteName: "ReplyMosaic",
     type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ReplyLoom review replies in your voice" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ReplyMosaic review replies in your voice" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ReplyLoom: AI Replies for Google Reviews",
+    title: "ReplyMosaic: AI Replies for Google Reviews",
     description:
       "Answer every Google review in your own tone and language in seconds. Flag angry customers, see trends, and build a better local reputation.",
     images: ["/opengraph-image"],
@@ -83,7 +83,7 @@ const examples = [
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "ReplyLoom",
+  name: "ReplyMosaic",
   url: siteUrl,
   logo: `${siteUrl}/icons/icon-512.png`,
   description: "AI-assisted review replies for local businesses.",
@@ -92,7 +92,7 @@ const organizationJsonLd = {
 const softwareJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "ReplyLoom",
+  name: "ReplyMosaic",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   description: "Draft, review, and manage thoughtful replies to local business reviews.",

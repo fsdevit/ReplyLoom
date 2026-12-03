@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
 
 export const metadata: Metadata = {
-  title: "About ReplyLoom",
-  description: "Learn about ReplyLoom’s practical approach to review replies: useful drafts, clear guardrails, and a person in control.",
+  title: "About ReplyMosaic",
+  description: "Learn about ReplyMosaic’s practical approach to review replies: useful drafts, clear guardrails, and a person in control.",
   alternates: { canonical: `${siteUrl}/about` },
 };
 
 const principles = [
   {
     title: "The owner stays in control",
-    text: "ReplyLoom prepares editable drafts. A business owner or manager checks the wording and decides whether to copy or post it.",
+    text: "ReplyMosaic prepares editable drafts. A business owner or manager checks the wording and decides whether to copy or post it.",
   },
   {
     title: "A reply should sound like the business",
@@ -28,10 +28,10 @@ export default function AboutPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
       <header className="max-w-3xl">
-        <p className="text-sm font-bold uppercase tracking-[0.14em] text-primary-dark dark:text-amber-300">About ReplyLoom</p>
+        <p className="text-sm font-bold uppercase tracking-[0.14em] text-primary-dark dark:text-amber-300">About ReplyMosaic</p>
         <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">A more thoughtful way to answer reviews</h1>
         <p className="mt-5 text-lg leading-8 text-muted">
-          ReplyLoom is designed for local businesses that want to respond consistently without turning every public reply into a rushed task. It helps organize feedback and prepare a draft in the business’s voice and the reviewer’s language.
+          ReplyMosaic is designed for local businesses that want to respond consistently without turning every public reply into a rushed task. It helps organize feedback and prepare a draft in the business’s voice and the reviewer’s language.
         </p>
       </header>
 

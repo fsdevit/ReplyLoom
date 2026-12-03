@@ -76,8 +76,8 @@ body {
   transform: translateY(0);
 }
 
-.prose-replyloom > p,
-.prose-replyloom section > p {
+.prose-replymosaic > p,
+.prose-replymosaic section > p {
   color: var(--muted);
 }
 

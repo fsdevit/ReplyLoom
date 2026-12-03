@@ -81,6 +81,18 @@ test("public content routes render one heading with the expected structured data
   }
 });
 
+test("brand metadata and install manifest use ReplyMosaic", async ({ request }) => {
+  const home = await request.get("/");
+  const html = await home.text();
+  expect(html).toContain("<title>ReplyMosaic: AI Replies for Google Reviews</title>");
+  expect(html).not.toContain("ReplyLoom");
+
+  const manifestResponse = await request.get("/manifest.webmanifest");
+  const manifest = await manifestResponse.json() as { name?: string; short_name?: string };
+  expect(manifest.name).toBe("ReplyMosaic");
+  expect(manifest.short_name).toBe("ReplyMosaic");
+});
+
 test("blog listing links to ten articles", async ({ page }) => {
   await page.goto("/blog");
   const slugs = await page.locator('main a[href^="/blog/"]').evaluateAll((anchors) => [

@@ -3,8 +3,8 @@ import { PricingPlans } from "@/components/marketing/pricing-plans";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Choose a ReplyLoom plan for one location or several.",
-  alternates: { canonical: `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/pricing` },
+  description: "Choose a ReplyMosaic plan for one location or several.",
+  alternates: { canonical: `${process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online"}/pricing` },
 };
 
 export default function PricingPage() {
@@ -21,7 +21,7 @@ export default function PricingPage() {
         <ul className="mt-4 list-inside list-disc space-y-3 text-sm leading-6 text-muted">
           <li>Prices are shown in US dollars. Pro annual billing is $190 per location per year.</li>
           <li>Multi covers up to five locations and is billed monthly at $49.</li>
-          <li>ReplyLoom drafts responses; your team reviews every reply before it is used.</li>
+          <li>ReplyMosaic drafts responses; your team reviews every reply before it is used.</li>
           <li>Google publishing is not connected while the required API access is awaiting approval.</li>
         </ul>
       </section>

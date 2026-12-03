@@ -1,13 +1,14 @@
-# ReplyLoom
+# ReplyMosaic
 
-ReplyLoom helps local businesses write review replies in their own tone and in the reviewer's language. The public site and review-reply demo are built with Next.js 15, React 19, TypeScript, Tailwind CSS, Radix UI, and Zod.
+ReplyMosaic helps local businesses write review replies in their own tone and in the reviewer's language. The public site and review-reply demo are built with Next.js 15, React 19, TypeScript, Tailwind CSS, Radix UI, and Zod.
 
 ## Run locally
 
 1. Install Node.js 22.12 or newer.
 2. Copy `.env.example` to `.env.local`.
-3. Install dependencies with `npm install`.
-4. Start the development server with `npm run dev`, then open `http://localhost:3000`.
+3. For local development, set `NEXT_PUBLIC_SITE_URL=http://localhost:3000` in `.env.local`. Production uses `https://replymosaic.online`.
+4. Install dependencies with `npm install`.
+5. Start the development server with `npm run dev`, then open `http://localhost:3000`.
 
 The demo requires `AI_PROVIDER` and the matching `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`. To enforce shared rate limits across server instances, configure both Upstash Redis values. Contact form delivery requires `RESEND_API_KEY`, `EMAIL_FROM`, and `CONTACT_TO`. Sign-in and account settings require `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`; secure account deletion and manager invitations also require `SUPABASE_SERVICE_ROLE_KEY`. The app shows a clear setup message when these services are not configured.
 
@@ -20,12 +21,12 @@ The demo requires `AI_PROVIDER` and the matching `OPENAI_API_KEY` or `ANTHROPIC_
 
 The optional `npm run test:rls` test requires two confirmed, dedicated Supabase users. Set `RLS_TEST_USER_A_EMAIL`, `RLS_TEST_USER_A_PASSWORD`, `RLS_TEST_USER_B_EMAIL`, and `RLS_TEST_USER_B_PASSWORD` in `.env.local`; it creates and removes a temporary business while verifying that User B cannot access User A’s row.
 
-Run `npm run lint`, `npm run typecheck`, and `npm run build` before deployment. `npm run icons` creates the installable app icons from `public/icons/replyloom.svg`.
+Run `npm run lint`, `npm run typecheck`, and `npm run build` before deployment. `npm run icons` creates the installable app icons from `public/icons/replymosaic.svg`.
 
 ## Billing and scheduled email
 
 1. Add Stripe test-mode or live-mode keys and the matching Pro monthly/yearly and Multi monthly Price IDs to `.env.local`.
-2. Register `https://your-domain.example/api/stripe/webhook` in Stripe for checkout completion, subscription created/updated/deleted, and invoice payment succeeded/failed events. Put its signing secret in `STRIPE_WEBHOOK_SECRET`; the endpoint verifies Stripe's signature against the unmodified request body.
+2. Register `https://replymosaic.online/api/stripe/webhook` in Stripe for checkout completion, subscription created/updated/deleted, and invoice payment succeeded/failed events. Put its signing secret in `STRIPE_WEBHOOK_SECRET`; the endpoint verifies Stripe's signature against the unmodified request body.
 3. Configure the Stripe Customer Portal to let customers update payment details, change Pro quantity, and cancel at the end of the billing period. Pro quantity controls the number of subscribed locations; Multi includes up to five.
 4. Configure `RESEND_API_KEY` and a verified-domain `EMAIL_FROM`. Set `CONTACT_TO` for contact-form messages. Recurring email unsubscribe links are signed using `CRON_SECRET`.
 5. Add the same `CRON_SECRET` in Vercel. The daily urgent-alerts and monthly-report jobs, plus the weekly unanswered-review reminder, are scheduled in `vercel.json`. Configure Upstash Redis for shared production rate limits.
@@ -47,13 +48,13 @@ Do not use production accounts, inboxes, Stripe keys, or customer data in these 
 ## Deploy
 
 1. **Create Supabase and apply the database migrations.** Create a production project, copy its project URL, anon key, and service-role key into Vercel, then install the Supabase CLI and run `supabase link --project-ref <PROJECT_REF>` followed by `supabase db push` from this repository. The CLI applies files in timestamp order. Check that the migration history includes the initial schema, reply workflow, Phase Four, and Phase Five migrations before accepting sign-ups. Never expose the service-role key to the browser.
-2. **Configure Google login.** In Supabase Authentication, enable the Google provider and enter the OAuth client ID and secret from Google Cloud. Add `https://<PROJECT_REF>.supabase.co/auth/v1/callback` to the OAuth client’s authorized redirect URIs, and add `https://<YOUR_DOMAIN>/auth/callback` to the Supabase redirect allow list. Test sign-in and sign-out on the deployed domain.
-3. **Create Stripe products and prices.** In Stripe, create the ReplyLoom Pro product with a $19 monthly recurring price and a $190 yearly recurring price per subscribed location. Create the Multi product with a $49 monthly recurring price for up to five locations. Copy each Price ID into its matching `STRIPE_PRICE_*` Vercel variable. Use test-mode keys for Preview first; switch to live-mode keys only after a test checkout and webhook lifecycle pass.
-4. **Register the Stripe webhook.** Add `https://<YOUR_DOMAIN>/api/stripe/webhook` in Stripe Workbench or Developers → Webhooks. Subscribe to `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_succeeded`, and `invoice.payment_failed`. Put the endpoint’s signing secret in `STRIPE_WEBHOOK_SECRET`. Enable Customer Portal features for payment updates, Pro quantity changes, and end-of-period cancellation.
+2. **Configure Google login.** In Supabase Authentication, enable the Google provider and enter the OAuth client ID and secret from Google Cloud. Add `https://<PROJECT_REF>.supabase.co/auth/v1/callback` to the OAuth client’s authorized redirect URIs, and add `https://replymosaic.online/auth/callback` to the Supabase redirect allow list. Test sign-in and sign-out on the deployed domain.
+3. **Create Stripe products and prices.** In Stripe, create the ReplyMosaic Pro product with a $19 monthly recurring price and a $190 yearly recurring price per subscribed location. Create the Multi product with a $49 monthly recurring price for up to five locations. Copy each Price ID into its matching `STRIPE_PRICE_*` Vercel variable. Use test-mode keys for Preview first; switch to live-mode keys only after a test checkout and webhook lifecycle pass.
+4. **Register the Stripe webhook.** Add `https://replymosaic.online/api/stripe/webhook` in Stripe Workbench or Developers → Webhooks. Subscribe to `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_succeeded`, and `invoice.payment_failed`. Put the endpoint’s signing secret in `STRIPE_WEBHOOK_SECRET`. Enable Customer Portal features for payment updates, Pro quantity changes, and end-of-period cancellation.
 5. **Verify the Resend sending domain.** Add the domain in Resend and publish the exact SPF, DKIM, and DMARC DNS records Resend provides. Wait for verification, set `RESEND_API_KEY` and a matching `EMAIL_FROM`, then send and receive a test contact confirmation and manager invitation. Do not send recurring mail from an unverified domain.
 6. **Set Vercel environment variables.** Import every production variable documented in `.env.example`; use the correct Supabase, Stripe, Resend, AI-provider, Upstash, and Google values for the target environment. Set `NEXT_PUBLIC_SITE_URL` to the canonical HTTPS domain. Configure `CRON_SECRET` and both Upstash REST values before enabling scheduled jobs or public generation. Keep `GOOGLE_BUSINESS_ENABLED=false` until Google approves the Business Profile API application and the official OAuth setup has been tested. Add secrets separately to Preview and Production rather than copying development credentials.
 7. **Add the custom domain.** Add the domain to the Vercel project, update DNS with the records Vercel supplies, and wait for the HTTPS certificate. Confirm the apex and `www` host resolve to one canonical URL and that `NEXT_PUBLIC_SITE_URL` matches it.
-8. **Submit the sitemap.** Open `https://<YOUR_DOMAIN>/robots.txt` and `https://<YOUR_DOMAIN>/sitemap.xml`, confirm the sitemap contains the tool pages, five industry pages, and all blog articles, then submit that sitemap in Google Search Console.
+8. **Submit the sitemap.** Open `https://replymosaic.online/robots.txt` and `https://replymosaic.online/sitemap.xml`, confirm the sitemap contains the tool pages, five industry pages, and all blog articles, then submit that sitemap in Google Search Console.
 9. **Complete the pre-launch checklist.**
    - Review the privacy, terms, cookie, and refund drafts with qualified counsel; replace the draft notices only after approval.
    - Apply and verify every migration, signup trigger, RLS policy, and plan limit. Run `npm run test:rls` with two dedicated users.

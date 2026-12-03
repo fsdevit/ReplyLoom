@@ -90,7 +90,7 @@ export async function GET(request: Request) {
       status: 200,
       headers: {
         "Content-Type": "application/json; charset=utf-8",
-        "Content-Disposition": 'attachment; filename="replyloom-account-export.json"',
+        "Content-Disposition": 'attachment; filename="replymosaic-account-export.json"',
         "Cache-Control": "private, no-store",
       },
     });

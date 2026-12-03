@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
 
 export const metadata: Metadata = {
   title: "Features",
-  description: "Explore ReplyLoom tools for drafting, reviewing, organizing, and learning from local business reviews.",
+  description: "Explore ReplyMosaic tools for drafting, reviewing, organizing, and learning from local business reviews.",
   alternates: { canonical: `${siteUrl}/features` },
 };
 
@@ -41,12 +41,12 @@ export default function FeaturesPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
       <header className="max-w-3xl">
-        <p className="text-sm font-bold uppercase tracking-[0.14em] text-primary-dark dark:text-amber-300">ReplyLoom features</p>
+        <p className="text-sm font-bold uppercase tracking-[0.14em] text-primary-dark dark:text-amber-300">ReplyMosaic features</p>
         <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">A practical toolkit for review work</h1>
         <p className="mt-5 text-lg leading-8 text-muted">Bring feedback into one place, prepare a useful response, and keep a person responsible for the final decision.</p>
       </header>
 
-      <section aria-label="ReplyLoom features" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-label="ReplyMosaic features" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((feature) => (
           <article className="rounded-card border border-border bg-background p-6 shadow-soft" key={feature.title}>
             <h2 className="font-display text-xl font-semibold">{feature.title}</h2>

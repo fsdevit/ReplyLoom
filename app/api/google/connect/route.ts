@@ -34,9 +34,9 @@ export async function GET(request: Request) {
     const state = randomBytes(32).toString("base64url");
     const response = NextResponse.redirect(createGoogleAuthorizationUrl(state));
     const secure = process.env.NODE_ENV === "production";
-    response.cookies.set("replyloom_google_oauth_state", state, { httpOnly: true, secure, sameSite: "lax", path: "/api/google/callback", maxAge: 600 });
-    response.cookies.set("replyloom_google_business", businessId, { httpOnly: true, secure, sameSite: "lax", path: "/api/google/callback", maxAge: 600 });
-    response.cookies.set("replyloom_google_location", locationId, { httpOnly: true, secure, sameSite: "lax", path: "/api/google/callback", maxAge: 600 });
+    response.cookies.set("replymosaic_google_oauth_state", state, { httpOnly: true, secure, sameSite: "lax", path: "/api/google/callback", maxAge: 600 });
+    response.cookies.set("replymosaic_google_business", businessId, { httpOnly: true, secure, sameSite: "lax", path: "/api/google/callback", maxAge: 600 });
+    response.cookies.set("replymosaic_google_location", locationId, { httpOnly: true, secure, sameSite: "lax", path: "/api/google/callback", maxAge: 600 });
     return response;
   } catch (error) {
     const message = error instanceof Error ? error.message : "";

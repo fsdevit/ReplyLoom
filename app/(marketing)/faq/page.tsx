@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { FaqList } from "@/components/marketing/faq-list";
 import { faqJsonLd } from "@/lib/faq";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
 export const metadata: Metadata = {
   title: "Frequently asked questions",
-  description: "Learn how ReplyLoom drafts review replies and keeps your team in control.",
+  description: "Learn how ReplyMosaic drafts review replies and keeps your team in control.",
   alternates: { canonical: `${siteUrl}/faq` },
 };
 

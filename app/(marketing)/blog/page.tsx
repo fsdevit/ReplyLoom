@@ -4,7 +4,7 @@ import { ArrowRight, Clock3 } from "lucide-react";
 import { Card } from "@/components/ui";
 import { getBlogPost, getBlogPosts, getReadingTime } from "@/lib/blog";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
 
 export const metadata: Metadata = {
   title: "Review response guides",
@@ -20,7 +20,7 @@ export default async function BlogPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
       <header className="max-w-3xl">
-        <p className="text-sm font-bold uppercase tracking-[0.14em] text-primary-dark dark:text-amber-300">ReplyLoom library</p>
+        <p className="text-sm font-bold uppercase tracking-[0.14em] text-primary-dark dark:text-amber-300">ReplyMosaic library</p>
         <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Practical guides to review replies</h1>
         <p className="mt-5 text-lg leading-8 text-muted">Clear guidance for answering feedback with care, protecting customer privacy, and keeping your public replies accurate.</p>
       </header>
@@ -42,7 +42,7 @@ export default async function BlogPage() {
           </Card>
         ))}
       </div>
-      <p className="mt-10 text-sm text-muted">Written by the ReplyLoom Editorial Team. These guides are general information, not legal or medical advice.</p>
+      <p className="mt-10 text-sm text-muted">Written by the ReplyMosaic Editorial Team. These guides are general information, not legal or medical advice.</p>
     </main>
   );
 }

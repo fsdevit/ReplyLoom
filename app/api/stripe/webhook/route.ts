@@ -57,9 +57,9 @@ async function syncSubscription(subscription: Stripe.Subscription, eventId: stri
     return plan ? [{ plan, quantity: item.quantity ?? 1 }] : [];
   });
   const selectedPlan = matchingItems[0]?.plan;
-  if (!selectedPlan) throw new Error("The subscription price is not configured in ReplyLoom.");
+  if (!selectedPlan) throw new Error("The subscription price is not configured in ReplyMosaic.");
   if (matchingItems.some((item) => item.plan !== selectedPlan)) {
-    throw new Error("The subscription contains incompatible ReplyLoom plan prices.");
+    throw new Error("The subscription contains incompatible ReplyMosaic plan prices.");
   }
   const paidStatus = ["active", "trialing", "past_due"].includes(subscription.status);
   const plan: PlanName = paidStatus ? selectedPlan : "free";

@@ -16,7 +16,7 @@ export function LegalPage({
       </div>
       <p className="text-sm text-muted">Last updated: {updated}</p>
       <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
-      <div className="prose-replyloom mt-9 space-y-8">{children}</div>
+      <div className="prose-replymosaic mt-9 space-y-8">{children}</div>
     </main>
   );
 }
