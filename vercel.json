@@ -1,0 +1,8 @@
+{
+  "crons": [
+    { "path": "/api/cron/urgent-alerts", "schedule": "0 8 * * *" },
+    { "path": "/api/cron/monthly-report", "schedule": "0 8 1 * *" },
+    { "path": "/api/cron/google-updates", "schedule": "30 8 * * *" },
+    { "path": "/api/cron/unanswered-review-reminders", "schedule": "0 9 * * 1" }
+  ]
+}
