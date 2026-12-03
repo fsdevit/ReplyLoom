@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DemoForm } from "@/components/marketing/demo-form";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
 
 export const metadata: Metadata = {
   title: "Free Google review reply generator",
@@ -29,7 +29,7 @@ export default function ReviewReplyGeneratorPage() {
           Check every detail before using a reply. Do not include private contact details in a public response, and do not promise a refund or make a medical claim unless your approved policy allows it.
         </p>
         <p className="mt-4 leading-7 text-muted">
-          Need to work through several reviews, save your business tone, or share an inbox with a manager? <Link className="font-semibold text-primary-dark underline underline-offset-4 dark:text-amber-300" href="/signup">Create a ReplyLoom account</Link>.
+          Need to work through several reviews, save your business tone, or share an inbox with a manager? <Link className="font-semibold text-primary-dark underline underline-offset-4 dark:text-amber-300" href="/signup">Create a ReplyMosaic account</Link>.
         </p>
       </section>
     </main>

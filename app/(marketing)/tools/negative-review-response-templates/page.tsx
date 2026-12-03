@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ReviewTemplates } from "@/components/marketing/review-templates";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
 
 export const metadata: Metadata = {
   title: "Negative review response templates",

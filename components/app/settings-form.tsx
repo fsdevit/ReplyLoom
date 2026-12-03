@@ -148,7 +148,7 @@ export function SettingsForm({
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = "replyloom-account-export.json";
+      anchor.download = "replymosaic-account-export.json";
       document.body.append(anchor);
       anchor.click();
       anchor.remove();
@@ -252,7 +252,7 @@ export function SettingsForm({
                 </button>
               </DialogTrigger>
               <DialogContent>
-                <DialogTitle>Delete your ReplyLoom account?</DialogTitle>
+                <DialogTitle>Delete your ReplyMosaic account?</DialogTitle>
                 <DialogDescription>This permanently removes your account and its data. Any active paid subscription will be canceled first. This cannot be undone.</DialogDescription>
                 <form className="mt-6 space-y-4" onSubmit={deleteAccount}>
                   <div className="space-y-2">

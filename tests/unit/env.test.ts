@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import { getMissingEnvMessage, serverEnvSchema } from "@/lib/env";
 
 describe("environment validation", () => {
+  it("uses the ReplyMosaic production domain by default", () => {
+    expect(serverEnvSchema.parse({}).NEXT_PUBLIC_SITE_URL).toBe("https://replymosaic.online");
+  });
+
   it("reports an invalid public site URL with the variable name", () => {
     const result = serverEnvSchema.safeParse({ NEXT_PUBLIC_SITE_URL: "not-a-url" });
     expect(result.success).toBe(false);

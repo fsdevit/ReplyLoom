@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "ReplyLoom — Every review answered. In your voice.";
+export const alt = "ReplyMosaic — Every review answered. In your voice.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,8 +21,8 @@ export default function OpenGraphImage() {
       >
         <div style={{ display: "flex", flexDirection: "column", maxWidth: "790px" }}>
           <div style={{ alignItems: "center", color: "#fbbf24", display: "flex", fontSize: 28, fontWeight: 700, gap: 16 }}>
-            <span style={{ alignItems: "center", background: "#f59e0b", borderRadius: 16, color: "#1f2937", display: "flex", height: 54, justifyContent: "center", width: 54 }}>RL</span>
-            ReplyLoom
+            <span style={{ alignItems: "center", background: "#f59e0b", borderRadius: 16, color: "#1f2937", display: "flex", height: 54, justifyContent: "center", width: 54 }}>RM</span>
+            ReplyMosaic
           </div>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 68, fontWeight: 700, letterSpacing: "-2px", lineHeight: 1.05, marginTop: 46 }}>
             Every review answered.

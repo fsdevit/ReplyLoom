@@ -1,4 +1,4 @@
-const CACHE_NAME = "replyloom-static-v1";
+const CACHE_NAME = "replymosaic-static-v1";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE_URLS = [OFFLINE_URL, "/favicon.svg", "/icons/icon-192.png"];
 

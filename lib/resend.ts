@@ -5,7 +5,7 @@ import { Resend } from "resend";
 import { getMissingEnvMessage, getServerEnv } from "@/lib/env";
 import { escapeHtml } from "@/lib/utils";
 import { emailUnsubscribeUrl } from "@/lib/email-preferences";
-import { wrapReplyLoomEmail } from "@/lib/email-template";
+import { wrapReplyMosaicEmail } from "@/lib/email-template";
 
 type ContactEmail = {
   name: string;
@@ -44,7 +44,7 @@ async function deliverEmail(input: {
   idempotencyKey?: string;
 }) {
   const { from, resend } = getMailer();
-  const content = wrapReplyLoomEmail(input);
+  const content = wrapReplyMosaicEmail(input);
   const headers = input.unsubscribeUrl
     ? {
       "List-Unsubscribe": `<${input.unsubscribeUrl}>`,
@@ -76,15 +76,15 @@ export async function sendContactEmail(input: ContactEmail) {
     deliverEmail({
       to: CONTACT_TO,
       replyTo: input.email,
-      subject: `ReplyLoom contact: ${input.topic}`,
+      subject: `ReplyMosaic contact: ${input.topic}`,
       bodyText: `Name: ${input.name}\nEmail: ${input.email}\nTopic: ${input.topic}\n\n${input.message}`,
       bodyHtml: `<h1 style="margin:0 0 16px;font-size:22px">New contact message</h1><p><strong>Name:</strong> ${safe.name}<br><strong>Email:</strong> ${safe.email}<br><strong>Topic:</strong> ${safe.topic}</p><p>${safe.message}</p>`,
     }),
     deliverEmail({
       to: input.email,
       subject: "We received your message",
-      bodyText: `We received your message about ${input.topic}. Someone from ReplyLoom will follow up by email.`,
-      bodyHtml: `<h1 style="margin:0 0 16px;font-size:22px">Thanks for reaching out</h1><p>We received your message about <strong>${safe.topic}</strong>. Someone from ReplyLoom will follow up by email.</p>`,
+      bodyText: `We received your message about ${input.topic}. Someone from ReplyMosaic will follow up by email.`,
+      bodyHtml: `<h1 style="margin:0 0 16px;font-size:22px">Thanks for reaching out</h1><p>We received your message about <strong>${safe.topic}</strong>. Someone from ReplyMosaic will follow up by email.</p>`,
     }),
   ]);
 }
@@ -128,8 +128,8 @@ export async function sendGoogleAvailabilityEmail(input: { to: string; name: str
   await deliverEmail({
     to: input.to,
     subject: "Google Business Profile connection is available",
-    bodyText: `Hello${input.name ? ` ${input.name}` : ""},\n\nGoogle Business Profile access is now enabled for ReplyLoom. You can connect an account from your location settings: ${siteUrl}/locations`,
-    bodyHtml: `<p>${greeting}</p><p>Google Business Profile access is now enabled for ReplyLoom. You can connect an account from your location settings.</p><p><a href="${escapeHtml(siteUrl)}/locations" style="color:#b45309">Open your locations</a></p>`,
+    bodyText: `Hello${input.name ? ` ${input.name}` : ""},\n\nGoogle Business Profile access is now enabled for ReplyMosaic. You can connect an account from your location settings: ${siteUrl}/locations`,
+    bodyHtml: `<p>${greeting}</p><p>Google Business Profile access is now enabled for ReplyMosaic. You can connect an account from your location settings.</p><p><a href="${escapeHtml(siteUrl)}/locations" style="color:#b45309">Open your locations</a></p>`,
   });
 }
 
@@ -166,9 +166,9 @@ export async function sendTeamInvitationEmail(input: { to: string; businessName:
   const invitationUrl = escapeHtml(input.invitationUrl);
   await deliverEmail({
     to: input.to,
-    subject: "You’ve been invited to join ReplyLoom",
-    bodyText: `You’ve been invited to help manage reviews for ${input.businessName} on ReplyLoom. Accept the invitation: ${input.invitationUrl}\n\nIf you weren’t expecting this invitation, you can ignore this email.`,
-    bodyHtml: `<h1 style="margin:0 0 16px;font-size:22px">You’ve been invited to join a team</h1><p>You’ve been invited to help manage reviews for <strong>${businessName}</strong> on ReplyLoom.</p><p><a href="${invitationUrl}" style="display:inline-block;background:#f59e0b;color:#1f2937;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Accept invitation</a></p><p>If you weren’t expecting this invitation, you can ignore this email.</p>`,
+    subject: "You’ve been invited to join ReplyMosaic",
+    bodyText: `You’ve been invited to help manage reviews for ${input.businessName} on ReplyMosaic. Accept the invitation: ${input.invitationUrl}\n\nIf you weren’t expecting this invitation, you can ignore this email.`,
+    bodyHtml: `<h1 style="margin:0 0 16px;font-size:22px">You’ve been invited to join a team</h1><p>You’ve been invited to help manage reviews for <strong>${businessName}</strong> on ReplyMosaic.</p><p><a href="${invitationUrl}" style="display:inline-block;background:#f59e0b;color:#1f2937;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Accept invitation</a></p><p>If you weren’t expecting this invitation, you can ignore this email.</p>`,
   });
 }
 
@@ -202,9 +202,9 @@ export async function sendPaymentFailedEmail(input: {
   const billingUrl = escapeHtml(input.billingUrl);
   await deliverEmail({
     to: input.to,
-    subject: "There was a problem with your ReplyLoom payment",
-    bodyText: `Hello${input.name ? ` ${input.name}` : ""},\n\nWe couldn’t process your latest ReplyLoom subscription payment. Your plan remains active for now. Please update your payment method in billing settings: ${input.billingUrl}`,
-    bodyHtml: `<p>${greeting}</p><h1 style="margin:0 0 16px;font-size:22px">Update your payment method</h1><p>We couldn’t process your latest ReplyLoom subscription payment. Your plan remains active for now. Please update your payment method in billing settings.</p><p><a href="${billingUrl}" style="color:#b45309">Manage billing</a></p>`,
+    subject: "There was a problem with your ReplyMosaic payment",
+    bodyText: `Hello${input.name ? ` ${input.name}` : ""},\n\nWe couldn’t process your latest ReplyMosaic subscription payment. Your plan remains active for now. Please update your payment method in billing settings: ${input.billingUrl}`,
+    bodyHtml: `<p>${greeting}</p><h1 style="margin:0 0 16px;font-size:22px">Update your payment method</h1><p>We couldn’t process your latest ReplyMosaic subscription payment. Your plan remains active for now. Please update your payment method in billing settings.</p><p><a href="${billingUrl}" style="color:#b45309">Manage billing</a></p>`,
     idempotencyKey: `stripe-payment-failed:${input.eventId}`,
   });
 }
@@ -221,9 +221,9 @@ export async function sendPlanUpgradedEmail(input: {
   const billingUrl = escapeHtml(input.billingUrl);
   await deliverEmail({
     to: input.to,
-    subject: `Your ReplyLoom ${planLabel} plan is ready`,
-    bodyText: `Hello${input.name ? ` ${input.name}` : ""},\n\nYour ReplyLoom ${planLabel} plan is active. You can review your plan and billing details here: ${input.billingUrl}`,
-    bodyHtml: `<p>${greeting}</p><h1 style="margin:0 0 16px;font-size:22px">Your ${planLabel} plan is active</h1><p>Your ReplyLoom plan is ready. You can review your plan and billing details at any time.</p><p><a href="${billingUrl}" style="color:#b45309">View billing settings</a></p>`,
+    subject: `Your ReplyMosaic ${planLabel} plan is ready`,
+    bodyText: `Hello${input.name ? ` ${input.name}` : ""},\n\nYour ReplyMosaic ${planLabel} plan is active. You can review your plan and billing details here: ${input.billingUrl}`,
+    bodyHtml: `<p>${greeting}</p><h1 style="margin:0 0 16px;font-size:22px">Your ${planLabel} plan is active</h1><p>Your ReplyMosaic plan is ready. You can review your plan and billing details at any time.</p><p><a href="${billingUrl}" style="color:#b45309">View billing settings</a></p>`,
     idempotencyKey: `stripe-plan-upgraded:${input.eventId}`,
   });
 }

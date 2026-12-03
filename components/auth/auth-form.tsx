@@ -149,7 +149,7 @@ export function AuthForm({
         Continue with Google
       </Button>
       <p className="mt-6 text-center text-sm text-muted">
-        {signup ? "Already have an account?" : "New to ReplyLoom?"}{" "}
+        {signup ? "Already have an account?" : "New to ReplyMosaic?"}{" "}
         <Link className="font-semibold text-primary-dark underline-offset-4 hover:underline dark:text-amber-300" href={signup ? "/login" : "/signup"}>
           {signup ? "Log in" : "Create an account"}
         </Link>

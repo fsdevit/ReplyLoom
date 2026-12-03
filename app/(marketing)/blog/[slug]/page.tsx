@@ -7,7 +7,7 @@ import { ArrowLeft, Clock3 } from "lucide-react";
 import { getBlogPost, getBlogPosts, getReadingTime, getTableOfContents, slugifyHeading } from "@/lib/blog";
 
 type PageProps = { params: Promise<{ slug: string }> };
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
 
 export function generateStaticParams() {
   return getBlogPosts().map(({ slug }) => ({ slug }));
@@ -75,7 +75,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
     author: { "@type": "Organization", name: post.author, url: siteUrl },
     publisher: {
       "@type": "Organization",
-      name: "ReplyLoom",
+      name: "ReplyMosaic",
       url: siteUrl,
       logo: { "@type": "ImageObject", url: `${siteUrl}/icons/icon-512.png` },
     },
@@ -115,12 +115,12 @@ export default async function BlogArticlePage({ params }: PageProps) {
         <aside className="mt-12 rounded-card border border-border bg-surface p-6" aria-label="About the author">
           <p className="text-sm font-semibold">About the author</p>
           <p className="mt-2 text-sm leading-7 text-muted">
-            The ReplyLoom Editorial Team writes practical guidance for local business owners and managers. This article is general information, not legal or medical advice.
+            The ReplyMosaic Editorial Team writes practical guidance for local business owners and managers. This article is general information, not legal or medical advice.
           </p>
         </aside>
         <aside className="mt-6 rounded-card bg-ink p-6 text-white sm:p-8">
           <h2 className="font-display text-2xl font-semibold">Make your next reply sound like your business</h2>
-          <p className="mt-3 leading-7 text-slate-200">Try a sample reply, or see how ReplyLoom helps teams review and manage drafts.</p>
+          <p className="mt-3 leading-7 text-slate-200">Try a sample reply, or see how ReplyMosaic helps teams review and manage drafts.</p>
           <div className="mt-5 flex flex-wrap gap-4">
             <Link className="inline-flex min-h-11 items-center rounded-control bg-primary px-4 font-semibold text-ink hover:bg-amber-300" href="/tools/review-reply-generator">Try the free tool</Link>
             <Link className="inline-flex min-h-11 items-center rounded-control border border-white/30 px-4 font-semibold hover:bg-white/10" href="/pricing">Compare plans</Link>

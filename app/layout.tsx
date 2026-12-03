@@ -14,17 +14,17 @@ const fraunces = Fraunces({
   variable: "--font-fraunces",
   display: "swap",
 });
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "ReplyLoom: AI Replies for Google Reviews",
-    template: "%s | ReplyLoom",
+    default: "ReplyMosaic: AI Replies for Google Reviews",
+    template: "%s | ReplyMosaic",
   },
   description:
     "Answer every Google review in your own tone and language in seconds. Flag angry customers, see trends, and build a better local reputation.",
-  applicationName: "ReplyLoom",
+  applicationName: "ReplyMosaic",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [{ url: "/favicon.ico" }, { url: "/favicon.svg", type: "image/svg+xml" }],
@@ -32,15 +32,15 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "ReplyLoom",
-    title: "ReplyLoom: AI Replies for Google Reviews",
+    siteName: "ReplyMosaic",
+    title: "ReplyMosaic: AI Replies for Google Reviews",
     description:
       "Answer every Google review in your own tone and language in seconds. Flag angry customers, see trends, and build a better local reputation.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ReplyLoom — Every review answered. In your voice." }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ReplyMosaic — Every review answered. In your voice." }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ReplyLoom: AI Replies for Google Reviews",
+    title: "ReplyMosaic: AI Replies for Google Reviews",
     description:
       "Answer every Google review in your own tone and language in seconds. Flag angry customers, see trends, and build a better local reputation.",
     images: ["/opengraph-image"],

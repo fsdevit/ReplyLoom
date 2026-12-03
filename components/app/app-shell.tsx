@@ -112,7 +112,7 @@ export function AppShell({
         </main>
         <footer className="border-t border-border bg-background px-4 py-6 sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 text-xs text-muted">
-            <p>© {new Date().getFullYear()} ReplyLoom. Review every reply before posting.</p>
+            <p>© {new Date().getFullYear()} ReplyMosaic. Review every reply before posting.</p>
             <nav aria-label="Workspace footer" className="flex flex-wrap gap-x-4 gap-y-2">
               <Link className="hover:text-foreground" href="/privacy">Privacy</Link>
               <Link className="hover:text-foreground" href="/terms">Terms</Link>

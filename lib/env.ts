@@ -4,7 +4,7 @@ const optionalUrl = z.string().url().optional().or(z.literal(""));
 const optionalString = z.string().optional().or(z.literal(""));
 
 export const serverEnvSchema = z.object({
-  NEXT_PUBLIC_SITE_URL: z.string().url().default("http://localhost:3000"),
+  NEXT_PUBLIC_SITE_URL: z.string().url().default("https://replymosaic.online"),
   NEXT_PUBLIC_ANALYTICS_SCRIPT_URL: optionalUrl,
   NEXT_PUBLIC_SUPABASE_URL: optionalUrl,
   NEXT_PUBLIC_SUPABASE_ANON_KEY: optionalString,

@@ -24,7 +24,7 @@ const industries = {
       "Do not offer a free meal, discount, or refund unless an owner-approved rule explicitly allows it.",
     ],
     faqs: [
-      ["Can ReplyLoom answer reviews in different languages?", "Yes. Drafts are written in the language detected in the review when supported by the configured AI provider. Check every translation before posting."],
+      ["Can ReplyMosaic answer reviews in different languages?", "Yes. Drafts are written in the language detected in the review when supported by the configured AI provider. Check every translation before posting."],
       ["Will it post a reply to Google for my restaurant?", "No. The current workflow prepares a draft for your review. Publishing through Google remains unavailable until official API access is approved and enabled."],
       ["Can it spot recurring service complaints?", "Insights can group feedback into topics such as service, food, and wait time so you can review patterns across the feedback you import."],
       ["Does the reply promise a refund or meal?", "It should not. The generator avoids offers unless an owner has explicitly included an authorized rule, and you approve every reply before use."],
@@ -50,9 +50,9 @@ const industries = {
     ],
     faqs: [
       ["Can a reply confirm that someone is a patient?", "Avoid confirming any care relationship in a public response. Keep the wording general and move sensitive details to a private, approved channel."],
-      ["Can ReplyLoom give dental or medical advice?", "No. Replies should not provide medical advice, diagnose a problem, or discuss treatment. A qualified clinician handles care questions privately."],
+      ["Can ReplyMosaic give dental or medical advice?", "No. Replies should not provide medical advice, diagnose a problem, or discuss treatment. A qualified clinician handles care questions privately."],
       ["Can I use a reply in Portuguese or Spanish?", "The generator aims to respond in the reviewer’s language. A staff member should verify terminology and tone before posting."],
-      ["Does ReplyLoom publish the reply?", "No. The clinic reviews, edits, and copies each draft. Official Google publishing is gated on API approval."],
+      ["Does ReplyMosaic publish the reply?", "No. The clinic reviews, edits, and copies each draft. Official Google publishing is gated on API approval."],
     ],
   },
   salons: {
@@ -77,7 +77,7 @@ const industries = {
       ["Can replies mention a stylist by name?", "Only use names provided in an owner-approved rule and appropriate for public use. The generator should not invent staff names."],
       ["How should a salon answer a dissatisfied guest?", "Acknowledge what the guest described, apologize for the experience, and invite a private conversation if an approved contact method is available."],
       ["Can I keep replies consistent across several stylists?", "A tone profile can set shared writing rules so drafts begin from a consistent voice. Each draft remains editable."],
-      ["Does ReplyLoom send the reply to Google automatically?", "No. The owner or manager checks and posts each response. Google publishing is not connected while API approval is pending."],
+      ["Does ReplyMosaic send the reply to Google automatically?", "No. The owner or manager checks and posts each response. Google publishing is not connected while API approval is pending."],
     ],
   },
   hotels: {
@@ -99,10 +99,10 @@ const industries = {
       "Use a private contact invitation only when the hotel supplies an approved contact method.",
     ],
     faqs: [
-      ["Can ReplyLoom include a guest’s booking details?", "No. A public reply should not repeat private details from a review or confirm a booking. Keep the answer general."],
+      ["Can ReplyMosaic include a guest’s booking details?", "No. A public reply should not repeat private details from a review or confirm a booking. Keep the answer general."],
       ["Can it respond in a traveler’s language?", "The generator aims to use the language detected in the review. Have a team member check translated wording before it is posted."],
       ["Can it identify repeated cleanliness concerns?", "Imported reviews can be grouped by topics such as cleanliness, location, and service to help you notice recurring feedback."],
-      ["Can ReplyLoom publish hotel replies?", "Not at this time. Drafts are reviewed by your team and copied manually while official Google API access is pending."],
+      ["Can ReplyMosaic publish hotel replies?", "Not at this time. Drafts are reviewed by your team and copied manually while official Google API access is pending."],
     ],
   },
   gyms: {
@@ -125,9 +125,9 @@ const industries = {
     ],
     faqs: [
       ["Can a reply mention a member’s class schedule?", "No. Do not confirm attendance, membership, or other personal details in public."],
-      ["Can ReplyLoom give fitness or health advice?", "No. Keep public review replies focused on the service experience. Personal health questions need a qualified professional."],
+      ["Can ReplyMosaic give fitness or health advice?", "No. Keep public review replies focused on the service experience. Personal health questions need a qualified professional."],
       ["Can it help us track equipment complaints?", "Insights can group imported feedback into topics such as quality, cleanliness, and service. Check the underlying reviews before making decisions."],
-      ["Will ReplyLoom post the reply for us?", "No. A person reviews every draft and decides what to post. Google publishing awaits official API approval."],
+      ["Will ReplyMosaic post the reply for us?", "No. A person reviews every draft and decides what to post. Google publishing awaits official API approval."],
     ],
   },
 } as const;
@@ -147,7 +147,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { industry } = await params;
   if (!(industry in industries)) return { title: "Industry" };
   const details = industries[industry as IndustrySlug];
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
   return {
     title: `Google review replies for ${details.name}`,
     description: details.description,
@@ -159,7 +159,7 @@ export default async function IndustryPage({ params }: PageProps) {
   const { industry } = await params;
   if (!(industry in industries)) notFound();
   const details = industries[industry as IndustrySlug];
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

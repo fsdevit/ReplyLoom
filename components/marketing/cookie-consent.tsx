@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 type Preferences = { necessary: true; analytics: boolean };
-const STORAGE_KEY = "replyloom-cookie-preferences";
+const STORAGE_KEY = "replymosaic-cookie-preferences";
 
 function readPreferences(): Preferences | null {
   try {
@@ -35,7 +35,7 @@ function AnalyticsLoader({ enabled }: { enabled: boolean }) {
       const script = document.createElement("script");
       script.src = url.toString();
       script.async = true;
-      script.dataset.replyloomAnalytics = "true";
+      script.dataset.replymosaicAnalytics = "true";
       document.head.appendChild(script);
       return () => script.remove();
     } catch {

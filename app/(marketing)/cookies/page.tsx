@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "@/components/marketing/legal-page";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
 export const metadata: Metadata = {
   title: "Cookie policy",
-  description: "How ReplyLoom uses browser storage and optional analytics.",
+  description: "How ReplyMosaic uses browser storage and optional analytics.",
   alternates: { canonical: `${siteUrl}/cookies` },
 };
 
 export default function CookiesPage() {
   return (
     <LegalPage title="Cookie policy" updated="December 2, 2026">
-      <p>This draft describes the browser storage and optional analytics used by ReplyLoom. It needs legal review before launch.</p>
+      <p>This draft describes the browser storage and optional analytics used by ReplyMosaic. It needs legal review before launch.</p>
       <LegalSection title="Essential storage">
         <p>We use local browser storage to remember whether you accepted, rejected, or customized optional analytics. This preference storage is needed to honor your choice.</p>
       </LegalSection>

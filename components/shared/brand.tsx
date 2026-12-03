@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function Brand({ compact = false, href = "/" }: { compact?: boolean; href?: string }) {
   return (
-    <Link aria-label="ReplyLoom home" className="inline-flex items-center gap-2.5" href={href}>
+    <Link aria-label="ReplyMosaic home" className="inline-flex items-center gap-2.5" href={href}>
       <span className="grid size-9 place-items-center rounded-xl bg-ink text-primary">
         <svg aria-hidden="true" className="size-6" fill="none" viewBox="0 0 32 32">
           <path
@@ -18,7 +18,7 @@ export function Brand({ compact = false, href = "/" }: { compact?: boolean; href
           />
         </svg>
       </span>
-      {!compact && <span className="font-display text-xl font-semibold tracking-tight">ReplyLoom</span>}
+      {!compact && <span className="font-display text-xl font-semibold tracking-tight">ReplyMosaic</span>}
     </Link>
   );
 }

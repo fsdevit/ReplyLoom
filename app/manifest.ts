@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ReplyLoom",
-    short_name: "ReplyLoom",
+    name: "ReplyMosaic",
+    short_name: "ReplyMosaic",
     description: "Every review answered. In your voice.",
     display: "standalone",
     start_url: "/dashboard",

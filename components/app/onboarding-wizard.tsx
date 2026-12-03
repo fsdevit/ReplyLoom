@@ -136,7 +136,7 @@ export function OnboardingWizard({
       <header className="mb-7">
         <p className="text-sm font-semibold text-primary-dark dark:text-amber-300">Step {step} of 4</p>
         <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Set up your business</h1>
-        <p className="mt-2 text-muted">A few details help ReplyLoom write replies that fit your business.</p>
+        <p className="mt-2 text-muted">A few details help ReplyMosaic write replies that fit your business.</p>
       </header>
 
       <div className="mb-7" aria-label={`Setup progress, step ${step} of 4`}>
@@ -184,7 +184,7 @@ export function OnboardingWizard({
                 <div className="space-y-2">
                   <Label htmlFor="google-review-url">Google review link (optional)</Label>
                   <Input id="google-review-url" onChange={(event) => setGoogleReviewUrl(event.target.value)} placeholder="https://g.page/your-business/review" type="url" value={googleReviewUrl} />
-                  <p className="text-xs leading-5 text-muted">This link is only shown as a shortcut. ReplyLoom does not connect to or publish on Google yet.</p>
+                  <p className="text-xs leading-5 text-muted">This link is only shown as a shortcut. ReplyMosaic does not connect to or publish on Google yet.</p>
                 </div>
               </>
             )}
@@ -233,7 +233,7 @@ export function OnboardingWizard({
           <div>
             <h2 className="font-display text-2xl font-semibold">Ready to add reviews?</h2>
             <p className="mt-2 text-sm leading-6 text-muted">Your business details, location, and reply style are saved. Add reviews now or skip this step and come back later.</p>
-            <p className="mt-4 rounded-control bg-surface p-3 text-sm leading-6 text-muted">ReplyLoom drafts responses for you to check. It won’t post a reply automatically.</p>
+            <p className="mt-4 rounded-control bg-surface p-3 text-sm leading-6 text-muted">ReplyMosaic drafts responses for you to check. It won’t post a reply automatically.</p>
             <div className="mt-6 flex flex-wrap justify-between gap-3 border-t border-border pt-5">
               <Button disabled={loading} onClick={() => setStep(3)} type="button" variant="outline">Back</Button>
               <div className="flex flex-wrap gap-3">

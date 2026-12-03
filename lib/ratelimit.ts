@@ -27,7 +27,7 @@ export async function checkRateLimit(
     const limiter = new Ratelimit({
       redis: Redis.fromEnv(),
       limiter: Ratelimit.slidingWindow(options.limit, options.window),
-      prefix: "replyloom:rate-limit",
+      prefix: "replymosaic:rate-limit",
     });
     const result = await limiter.limit(key);
     return {

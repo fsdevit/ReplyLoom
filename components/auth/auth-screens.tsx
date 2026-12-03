@@ -151,7 +151,7 @@ export function VerifyEmailForm() {
   return (
     <section className="rounded-card border border-border bg-background p-6 shadow-soft sm:p-8">
       <h1 className="font-display text-3xl font-semibold">Check your email</h1>
-      <p className="mt-2 text-sm leading-6 text-muted">Open the verification link we sent to finish creating your ReplyLoom account. If it’s missing, enter your address below and we’ll send it again.</p>
+      <p className="mt-2 text-sm leading-6 text-muted">Open the verification link we sent to finish creating your ReplyMosaic account. If it’s missing, enter your address below and we’ll send it again.</p>
       <Feedback error={error} success={success} />
       <form className="mt-6 space-y-4" onSubmit={resend} noValidate>
         <div className="space-y-2"><Label htmlFor="verify-email">Email address</Label><Input autoComplete="email" id="verify-email" onChange={(event) => setEmail(event.target.value)} required type="email" value={email} /></div>

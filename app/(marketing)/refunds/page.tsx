@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "@/components/marketing/legal-page";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://replymosaic.online";
 export const metadata: Metadata = {
   title: "Refund policy",
-  description: "Draft refund information for ReplyLoom subscriptions.",
+  description: "Draft refund information for ReplyMosaic subscriptions.",
   alternates: { canonical: `${siteUrl}/refunds` },
 };
 
@@ -16,7 +16,7 @@ export default function RefundsPage() {
         <p>Paid subscriptions are not available through this public site yet. No payment is taken here. Final cancellation and refund terms will be shown before paid billing is enabled.</p>
       </LegalSection>
       <LegalSection title="Questions about a payment">
-        <p>If you have an existing ReplyLoom billing question, contact us with the email address associated with the account and a brief description. Do not send full payment card numbers or security codes.</p>
+        <p>If you have an existing ReplyMosaic billing question, contact us with the email address associated with the account and a brief description. Do not send full payment card numbers or security codes.</p>
       </LegalSection>
     </LegalPage>
   );
