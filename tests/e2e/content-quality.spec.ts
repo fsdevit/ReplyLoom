@@ -204,7 +204,8 @@ test("public content pages do not emit browser console errors", async ({ page })
 });
 
 test("Google Tag Manager waits for analytics consent and honors rejection", async ({ page }) => {
-  test.skip(process.env.NEXT_PUBLIC_GTM_ID !== "GTM-NF3WVQ8J", "Set NEXT_PUBLIC_GTM_ID to run this integration check.");
+  const containerId = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-NF3WVQ8J";
+  test.skip(containerId !== "GTM-NF3WVQ8J", "This integration check is configured for the ReplyMosaic GTM container.");
   await page.route("https://www.googletagmanager.com/**", (route) => route.fulfill({ status: 200, body: "" }));
   await page.goto("/");
   await expect(page.locator('script[data-replymosaic-gtm="true"]')).toHaveCount(0);

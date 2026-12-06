@@ -34,7 +34,7 @@ function readPreferences(): Preferences | null {
 
 function AnalyticsLoader({ enabled }: { enabled: boolean }) {
   useEffect(() => {
-    const containerId = process.env.NEXT_PUBLIC_GTM_ID;
+    const containerId = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-NF3WVQ8J";
     let gtmScript: HTMLScriptElement | null = null;
     if (containerId && /^GTM-[A-Z0-9]+$/u.test(containerId)) {
       window.dataLayer = window.dataLayer || [];
