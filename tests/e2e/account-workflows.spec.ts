@@ -93,6 +93,9 @@ test("fresh account completes onboarding, imports paste and CSV reviews, edits a
   await expect(page.getByRole("tab", { name: "Option 1" })).toBeVisible({ timeout: 60_000 });
   const editedReply = `Thank you for sharing your visit, ${suffix}.`;
   await page.getByLabel("Edit your reply").fill(editedReply);
+  await page.getByRole("button", { name: "Check this reply" }).click();
+  await expect(page.getByText("Reply length — looks okay")).toBeVisible();
+  await expect(page.getByText("No obvious email address or phone number was detected. Check for other private details yourself.")).toBeVisible();
   await page.getByRole("button", { name: "Save draft" }).click();
   await expect(page.getByRole("status", { name: "Draft saved." })).toBeVisible();
   await page.getByRole("button", { name: "Mark as posted" }).click();

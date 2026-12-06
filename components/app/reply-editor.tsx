@@ -3,8 +3,9 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Check, Copy, ExternalLink, LoaderCircle, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Copy, ExternalLink, LoaderCircle, ShieldCheck, Sparkles, TriangleAlert } from "lucide-react";
 import { Button, Textarea } from "@/components/ui";
+import { checkReplyDraft } from "@/lib/replies/check-draft";
 
 type Review = {
   id: string;
@@ -45,9 +46,12 @@ export function ReplyEditor({ drafts, location, review, googleEnabled }: { draft
   const [loadingInstruction, setLoadingInstruction] = useState<Instruction | null>(null);
   const [saving, setSaving] = useState(false);
   const [posting, setPosting] = useState(false);
+  const [showDraftChecks, setShowDraftChecks] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [notice, setNotice] = useState("");
   const wordCount = reply.trim().split(/\s+/u).filter(Boolean).length;
+  const draftChecks = useMemo(() => checkReplyDraft(reply), [reply]);
+  const reviewDraftChecks = draftChecks.filter((check) => check.status === "review");
 
   async function generate(instruction: Instruction) {
     setErrorMessage("");
@@ -203,6 +207,38 @@ export function ReplyEditor({ drafts, location, review, googleEnabled }: { draft
           <label className="text-sm font-semibold" htmlFor="reply-text">Edit your reply</label>
           <Textarea id="reply-text" maxLength={1200} onChange={(event) => setReply(event.target.value)} placeholder="Generate a reply, or write your own." value={reply} />
           <div className="flex flex-wrap justify-between gap-2 text-xs text-muted"><span>{wordCount} words</span><span>Check the reply before you post it.</span></div>
+          <button
+            aria-controls="reply-draft-checks"
+            aria-expanded={showDraftChecks}
+            className="inline-flex min-h-11 items-center gap-2 rounded-control px-3 text-sm font-semibold text-primary-dark hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-amber-300"
+            onClick={() => setShowDraftChecks((visible) => !visible)}
+            type="button"
+          >
+            <ShieldCheck aria-hidden="true" className="size-4" />
+            {showDraftChecks ? "Hide draft checks" : "Check this reply"}
+          </button>
+          {showDraftChecks && (
+            <div className="rounded-card border border-border bg-surface p-4" id="reply-draft-checks">
+              <p className="text-sm leading-6 text-muted">Quick wording checks run in this browser only. They are prompts, not a safety guarantee.</p>
+              <ul className="mt-3 space-y-3">
+                {draftChecks.map((check) => {
+                  const needsReview = check.status === "review";
+                  const Icon = needsReview ? TriangleAlert : Check;
+                  return (
+                    <li className="flex gap-2" key={check.id}>
+                      <Icon aria-hidden="true" className={`mt-0.5 size-4 shrink-0 ${needsReview ? "text-amber-700 dark:text-amber-300" : "text-green-700 dark:text-green-300"}`} />
+                      <div>
+                        <p className="text-sm font-semibold">{check.label}{needsReview ? " — check this" : " — looks okay"}</p>
+                        <p className="mt-1 text-sm leading-6 text-muted">{check.detail}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+              {reviewDraftChecks.length > 0 && <p className="mt-4 border-t border-border pt-3 text-sm font-medium text-foreground">{reviewDraftChecks.length} item{reviewDraftChecks.length === 1 ? "" : "s"} to review before posting.</p>}
+              <p className="mt-3 text-sm leading-6 text-muted">Check the facts and remove private information yourself. Sensitive concerns may need professional review.</p>
+            </div>
+          )}
         </div>
 
         {errorMessage && <p className="mt-4 rounded-control border border-danger/30 bg-danger/5 p-3 text-sm text-danger" role="alert">{errorMessage}</p>}

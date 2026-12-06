@@ -10,6 +10,7 @@ const links = [
   { href: "/industries", label: "Industries" },
   { href: "/pricing", label: "Pricing" },
   { href: "/faq", label: "FAQ" },
+  { href: "/resources", label: "Resources" },
 ];
 
 export function SiteHeader() {
@@ -19,7 +20,7 @@ export function SiteHeader() {
         <Brand />
         <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
           {links.map((link) => (
-            <Link className="text-sm font-medium text-muted transition-colors hover:text-foreground" href={link.href} key={link.href}>
+            <Link className={`text-sm font-medium text-muted transition-colors hover:text-foreground ${link.href === "/resources" ? "hidden lg:inline" : ""}`} href={link.href} key={link.href}>
               {link.label}
             </Link>
           ))}

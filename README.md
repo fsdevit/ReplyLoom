@@ -12,6 +12,29 @@ ReplyMosaic helps local businesses write review replies in their own tone and in
 
 The demo requires `AI_PROVIDER` and the matching `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`. To enforce shared rate limits across server instances, configure both Upstash Redis values. Contact form delivery requires `RESEND_API_KEY`, `EMAIL_FROM`, and `CONTACT_TO`. Sign-in and account settings require `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`; secure account deletion and manager invitations also require `SUPABASE_SERVICE_ROLE_KEY`. The app shows a clear setup message when these services are not configured.
 
+## Configuration and API keys
+
+Start from `.env.example` and put real values in `.env.local` for development or your hosting provider's encrypted environment settings in production. Never commit `.env.local`, put secret keys in a `NEXT_PUBLIC_*` variable, or paste credentials into an issue or chat. `NEXT_PUBLIC_SITE_URL` must be `http://localhost:3000` locally and `https://replymosaic.online` in production.
+
+| Variables | Needed for | Where to get them |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Sign-in, sessions, and app data | Supabase project → Project Settings → API (project URL and publishable/anon key). |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only admin tasks such as account deletion, team invitations, and scheduled jobs | Supabase project → Project Settings → API keys. Treat it as a root credential; server-side only. |
+| `AI_PROVIDER`, and either `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` | Public demo and signed-in AI reply generation | Create a server API key in the selected provider dashboard. `AI_PROVIDER` must match the key you configure. Keep the other provider key empty if unused. |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Shared rate limits across server instances; required for production API rate limiting | Create a Redis database in Upstash and copy its REST URL and token. |
+| `CRON_SECRET` | Scheduled jobs and signed recurring-email unsubscribe links | Generate a private random value. For example, run `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and store the result only in your environment settings. |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY`, `STRIPE_PRICE_MULTI_MONTHLY`, `STRIPE_PRICE_MULTI_YEARLY` | Checkout, billing portal, subscription updates, and billing emails | Create products/prices in Stripe **test mode first**. The webhook signing secret is shown after adding `/api/stripe/webhook` as an endpoint. Price IDs and secret key must come from the same Stripe mode/account. |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Invitations, alerts, reports, payment notifications, and contact confirmation | Create an API key in Resend and verify the sending domain before using its address in `EMAIL_FROM`. |
+| `CONTACT_TO` | Receiving messages sent through the public contact form | Set this to the monitored ReplyMosaic support inbox. It is not a provider API key. |
+| `GOOGLE_BUSINESS_ENABLED`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_TOKEN_ENCRYPTION_KEY` | Optional Google Business Profile OAuth and publishing module | Keep the flag `false` until Google approves API access. OAuth client credentials come from Google Cloud; create a 32-byte random encryption key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical links, metadata, callback links, and email links | Use the local URL in development and the HTTPS production domain in production. |
+| `NEXT_PUBLIC_ANALYTICS_SCRIPT_URL` | Optional analytics, loaded only after visitor consent | Use the script URL from your chosen analytics provider, or leave empty. |
+| `NEXT_PUBLIC_GTM_ID` | Google Tag Manager container; this site defaults to `GTM-NF3WVQ8J` | In Tag Manager, create or open the web container and copy its `GTM-...` ID. Add a GA4 Google tag in the Tag Manager workspace and publish that workspace. The container is loaded only after a visitor accepts optional analytics. |
+
+`RLS_TEST_USER_A_*`, `RLS_TEST_USER_B_*`, and `E2E_*` values are optional and only for dedicated test accounts/inboxes; do not use customer accounts. The `E2E_RUN_*` and `E2E_ALLOW_ACCOUNT_DELETE` flags default to `false`. Test-only values are not needed to deploy the application.
+
+The marketing pages can run with only `NEXT_PUBLIC_SITE_URL`. To use the authenticated workspace, configure the Supabase URL, anon key, and server-only service role key. Add one AI key for reply generation, both Upstash values for production rate limits, and `CRON_SECRET` for scheduled routes. Configure Stripe and Resend only when you enable billing or email features. Keep Google disabled until official API access is approved. Never put a secret in client-side code.
+
 ## Supabase setup
 
 1. Create a Supabase project and copy its project URL, anon key, and service role key into `.env.local`. Keep the service role key server-only.

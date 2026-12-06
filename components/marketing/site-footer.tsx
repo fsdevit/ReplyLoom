@@ -9,6 +9,7 @@ const productLinks = [
   { href: "/how-it-works", label: "How it works" },
   { href: "/industries", label: "Industries" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/resources", label: "Resources" },
   { href: "/blog", label: "Guides" },
   { href: "/faq", label: "FAQ" },
 ];

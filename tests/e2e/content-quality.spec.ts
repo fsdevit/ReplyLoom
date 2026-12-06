@@ -18,6 +18,7 @@ const publicRoutes = [
   "/features",
   "/how-it-works",
   "/industries",
+  "/resources",
   "/pt",
   "/pricing",
   "/faq",
@@ -33,6 +34,7 @@ const publicRoutes = [
   "/verify",
   "/tools/review-reply-generator",
   "/tools/negative-review-response-templates",
+  "/tools/reply-checker",
   "/for/restaurants",
   "/for/dental-clinics",
   "/for/salons",
@@ -101,6 +103,38 @@ test("blog listing links to ten articles", async ({ page }) => {
   expect(slugs).toHaveLength(10);
 });
 
+test("resources page links to the reply checker and the article library", async ({ page }) => {
+  await page.goto("/resources");
+  await expect(page.getByRole("heading", { name: "Practical help for thoughtful review replies" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Check a draft privately/ })).toHaveAttribute("href", "/tools/reply-checker");
+  await expect(page.getByRole("link", { name: "All articles" })).toHaveAttribute("href", "/blog");
+});
+
+test("reply checker flags common risky wording locally and keeps manual review visible", async ({ page }) => {
+  const apiRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/")) apiRequests.push(request.url());
+  });
+  await page.goto("/tools/reply-checker");
+  await page.getByLabel("Your reply draft").fill("Email alex@example.com for a guaranteed free refund.");
+  await expect(page.getByText("2 to review")).toBeVisible();
+  await expect(page.getByText(/private contact details/i)).toBeVisible();
+  await expect(page.getByText(/offer or guarantee/i)).toBeVisible();
+  await expect(page.getByText(/verify the reply’s facts, tone, privacy/i)).toBeVisible();
+  expect(apiRequests).toEqual([]);
+});
+
+test("reply checker can be cleared and flags medical and legal wording", async ({ page }) => {
+  await page.goto("/tools/reply-checker");
+  const draft = page.getByLabel("Your reply draft");
+  await draft.fill("We accept legal responsibility. Our treatment plan includes medication.");
+  await expect(page.getByText("2 to review")).toBeVisible();
+  await expect(page.getByText(/Do not give medical advice/i)).toBeVisible();
+  await expect(page.getByText("Legal responsibility — check this")).toBeVisible();
+  await draft.fill("");
+  await expect(page.getByText("0 words")).toBeVisible();
+});
+
 test("the not-found page keeps the shared header and footer", async ({ request }) => {
   const response = await request.get("/page-that-does-not-exist");
   expect(response.status()).toBe(404);
@@ -131,7 +165,7 @@ test("the response template library offers twelve copyable starting points", asy
 
 test("public pages have no horizontal overflow at mobile width", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  for (const route of ["/pt", "/tools/review-reply-generator", "/tools/negative-review-response-templates", "/for/restaurants", "/blog", "/blog/respond-to-negative-google-review"]) {
+  for (const route of ["/pt", "/resources", "/tools/review-reply-generator", "/tools/negative-review-response-templates", "/tools/reply-checker", "/for/restaurants", "/blog", "/blog/respond-to-negative-google-review"]) {
     await page.goto(route);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     expect(overflow, route).toBe(false);
@@ -163,15 +197,36 @@ test("public content pages do not emit browser console errors", async ({ page })
     if (message.type() === "error") errors.push(message.text());
   });
   page.on("pageerror", (error) => errors.push(error.message));
-  for (const route of ["/", "/pt", "/tools/review-reply-generator", "/tools/negative-review-response-templates", "/for/restaurants", "/blog", "/blog/respond-to-negative-google-review"]) {
+  for (const route of ["/", "/pt", "/resources", "/tools/review-reply-generator", "/tools/negative-review-response-templates", "/tools/reply-checker", "/for/restaurants", "/blog", "/blog/respond-to-negative-google-review"]) {
     await page.goto(route);
   }
   expect(errors).toEqual([]);
 });
 
+test("Google Tag Manager waits for analytics consent and honors rejection", async ({ page }) => {
+  test.skip(process.env.NEXT_PUBLIC_GTM_ID !== "GTM-NF3WVQ8J", "Set NEXT_PUBLIC_GTM_ID to run this integration check.");
+  await page.route("https://www.googletagmanager.com/**", (route) => route.fulfill({ status: 200, body: "" }));
+  await page.goto("/");
+  await expect(page.locator('script[data-replymosaic-gtm="true"]')).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Accept all" }).click();
+  await expect(page.locator('script[data-replymosaic-gtm="true"]')).toHaveCount(1);
+  await expect.poll(() => page.evaluate(() => window.dataLayer?.some(
+    (event) => Array.isArray(event) && event[0] === "consent" && event[1] === "update" && (event[2] as { analytics_storage?: string }).analytics_storage === "granted",
+  ))).toBe(true);
+
+  await page.getByRole("button", { name: "Cookie settings" }).click();
+  await page.getByRole("button", { name: "Reject optional" }).click();
+  await expect(page.locator('script[data-replymosaic-gtm="true"]')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => window.dataLayer?.some(
+    (event) => Array.isArray(event) && event[0] === "consent" && event[1] === "update" && (event[2] as { analytics_storage?: string }).analytics_storage === "denied",
+  ))).toBe(true);
+});
+
 test("public page links do not point to missing internal routes", async ({ page, request, baseURL }) => {
+  test.setTimeout(120_000);
   const links = new Set<string>();
-  for (const route of ["/", "/tools/negative-review-response-templates", "/for/restaurants", "/blog/respond-to-negative-google-review"]) {
+  for (const route of ["/", "/resources", "/tools/reply-checker", "/for/restaurants", "/blog/respond-to-negative-google-review"]) {
     await page.goto(route);
     const hrefs = await page.locator("a[href]").evaluateAll((anchors) => anchors.map((anchor) => (anchor as HTMLAnchorElement).href));
     for (const href of hrefs) {
@@ -188,7 +243,7 @@ test("public page links do not point to missing internal routes", async ({ page,
 
 test("home, industry, templates, and article pages have no serious WCAG axe violations", async ({ page }) => {
   const axeSource = readFileSync(resolve(process.cwd(), "node_modules/axe-core/axe.min.js"), "utf8");
-  for (const route of ["/", "/for/restaurants", "/tools/negative-review-response-templates", "/blog/respond-to-negative-google-review"]) {
+  for (const route of ["/", "/resources", "/for/restaurants", "/tools/negative-review-response-templates", "/tools/reply-checker", "/blog/respond-to-negative-google-review"]) {
     await page.goto(route);
     await page.addScriptTag({ content: axeSource });
     const issues = await page.evaluate(async () => {

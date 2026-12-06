@@ -27,6 +27,8 @@ describe("blog publishing", () => {
     expect(paths).toContain("/features");
     expect(paths).toContain("/how-it-works");
     expect(paths).toContain("/industries");
+    expect(paths).toContain("/resources");
+    expect(paths).toContain("/tools/reply-checker");
     expect(paths).toContain("/blog/respond-to-negative-google-review");
     expect(paths).toContain("/blog/gym-review-response-guide");
   });

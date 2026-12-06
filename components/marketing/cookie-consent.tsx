@@ -3,7 +3,15 @@
 import { useEffect, useState } from "react";
 
 type Preferences = { necessary: true; analytics: boolean };
+type DataLayerEvent = unknown[] | Record<string, unknown>;
 const STORAGE_KEY = "replymosaic-cookie-preferences";
+
+declare global {
+  interface Window {
+    dataLayer?: DataLayerEvent[];
+    replymosaicGtmInitialized?: boolean;
+  }
+}
 
 function readPreferences(): Preferences | null {
   try {
@@ -26,9 +34,58 @@ function readPreferences(): Preferences | null {
 
 function AnalyticsLoader({ enabled }: { enabled: boolean }) {
   useEffect(() => {
+    const containerId = process.env.NEXT_PUBLIC_GTM_ID;
+    let gtmScript: HTMLScriptElement | null = null;
+    if (containerId && /^GTM-[A-Z0-9]+$/u.test(containerId)) {
+      window.dataLayer = window.dataLayer || [];
+      const consent = (status: "granted" | "denied") => {
+        window.dataLayer?.push([
+          "consent",
+          "update",
+          {
+            analytics_storage: status,
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+          },
+        ]);
+      };
+
+      if (enabled) {
+        if (!window.replymosaicGtmInitialized) {
+          window.dataLayer.push([
+            "consent",
+            "default",
+            {
+              analytics_storage: "denied",
+              ad_storage: "denied",
+              ad_user_data: "denied",
+              ad_personalization: "denied",
+            },
+          ]);
+          window.dataLayer.push(["js", new Date()]);
+          window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+          window.replymosaicGtmInitialized = true;
+        }
+        consent("granted");
+        if (!document.querySelector('script[data-replymosaic-gtm="true"]')) {
+          gtmScript = document.createElement("script");
+          gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(containerId)}`;
+          gtmScript.async = true;
+          gtmScript.dataset.replymosaicGtm = "true";
+          document.head.appendChild(gtmScript);
+        }
+      } else if (window.replymosaicGtmInitialized) {
+        consent("denied");
+        document.querySelector('script[data-replymosaic-gtm="true"]')?.remove();
+      }
+    }
+
     if (!enabled) return;
     const source = process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT_URL;
-    if (!source) return;
+    if (!source) {
+      return () => gtmScript?.remove();
+    }
     try {
       const url = new URL(source);
       if (url.protocol !== "https:") return;
@@ -37,7 +94,10 @@ function AnalyticsLoader({ enabled }: { enabled: boolean }) {
       script.async = true;
       script.dataset.replymosaicAnalytics = "true";
       document.head.appendChild(script);
-      return () => script.remove();
+      return () => {
+        script.remove();
+        gtmScript?.remove();
+      };
     } catch {
       return;
     }
